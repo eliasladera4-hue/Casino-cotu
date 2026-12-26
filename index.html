@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>NEON SLOTS 777</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #24134c 0%, #100d25 45%, #080713 100%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 18px 12px;
+}
+
+.game {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #ffe45c;
+    text-shadow: 0 0 12px #ffae00, 0 0 30px #ff00cc;
+    margin: 15px 0 5px;
+}
+
+.subtitle {
+    color: #b9a9e9;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.balance {
+    background: linear-gradient(135deg,#21163e,#321e58);
+    border: 1px solid #9b5cff;
+    box-shadow: 0 0 18px #812cff55;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.balance-label {
+    color: #c7b5ef;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.balance-value {
+    color: #ffe45c;
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 5px;
+    text-shadow: 0 0 12px #ffbd00;
+}
+
+.balance-value span {
+    font-size: 20px;
+}
+
+.machine {
+    background: linear-gradient(145deg,#29164b,#110d26);
+    border: 2px solid #a34dff;
+    border-radius: 24px;
+    padding: 16px 10px;
+    box-shadow:
+        0 0 15px #9c3cff,
+        inset 0 0 20px #00000088;
+}
+
+.machine-title {
+    color: #ffdc63;
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.reels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #080714;
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px solid #ffcf48;
+    box-shadow: inset 0 0 15px #ffb70044;
+}
+
+.reel {
+    height: 115px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(43px, 13vw, 57px);
+    background: linear-gradient(180deg,#f5edff,#d7c5f5);
+    border-radius: 10px;
+    color: #111;
+    box-shadow: inset 0 0 12px #6b3999;
+    overflow: hidden;
+}
+
+.reel.spinning {
+    animation: shake .11s linear infinite;
+    filter: blur(1px);
+}
+
+@keyframes shake {
+    0% { transform: translateY(-4px); }
+    50% { transform: translateY(4px); }
+    100% { transform: translateY(-4px); }
+}
+
+.message {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e7d8ff;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 3px;
+}
+
+.message.win {
+    color: #ffe45c;
+    font-size: 19px;
+    text-shadow: 0 0 12px #ffae00;
+    animation: pulse .6s infinite alternate;
+}
+
+@keyframes pulse {
+    to { transform: scale(1.06); }
+}
+
+.section-title {
+    color: #c9b5ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 18px 0 10px;
+}
+
+.bets {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+}
+
+.bet {
+    padding: 13px 2px;
+    border: 1px solid #7545a9;
+    background: #211638;
+    color: white;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bet.active {
+    background: linear-gradient(135deg,#ffbb29,#ff6b00);
+    color: #180b24;
+    border-color: #ffe36b;
+    box-shadow: 0 0 12px #ff9d00;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    font-family: inherit;
+}
+
+.spin {
+    width: 100%;
+    margin-top: 18px;
+    padding: 19px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#ffe65b,#ff9500);
+    color: #28102d;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    box-shadow: 0 5px 0 #a94c00, 0 0 22px #ffb30077;
+    cursor: pointer;
+}
+
+.spin:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #a94c00;
+}
+
+.spin:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.small-btn {
+    flex: 1;
+    padding: 12px 5px;
+    background: #211638;
+    color: white;
+    border: 1px solid #7545a9;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reload {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: linear-gradient(135deg,#12d9a0,#00a9bb);
+    color: #061c20;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    display: none;
+}
+
+.reload:disabled {
+    opacity: .5;
+}
+
+.payments {
+    margin-top: 20px;
+    background: #17112c;
+    border: 1px solid #6840a1;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: left;
+}
+
+.payments summary {
+    color: #ffe45c;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.payment-list {
+    margin-top: 13px;
+    font-size: 13px;
+    color: #d9c9f4;
+    line-height: 2;
+}
+
+.payment-list strong {
+    color: #ffe45c;
+}
+
+.footer {
+    margin: 22px 0 5px;
+    color: #8e84a7;
+    font-size: 10px;
+}
+
+@media (max-width:360px) {
+    .reel { height: 95px; }
+    .logo { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+    <div class="logo">777 NEON SLOTS</div>
+    <div class="subtitle">LUCKY MACHINE</div>
+
+    <section class="balance">
+        <div class="balance-label">TU SALDO VIRTUAL</div>
+        <div class="balance-value">
+            <span>🪙</span> <span id="balance">1,000</span>
+        </div>
+    </section>
+
+    <section class="machine">
+        <div class="machine-title">✦ SUPER JACKPOT ✦</div>
+
+        <div class="reels">
+            <div class="reel" id="reel0">🍒</div>
+            <div class="reel" id="reel1">💎</div>
+            <div class="reel" id="reel2">⭐</div>
+        </div>
+
+        <div class="message" id="message">
+            ¡Buena suerte! Pulsa GIRAR
+        </div>
+
+        <div class="section-title">SELECCIONA TU APUESTA</div>
+
+        <div class="bets">
+            <button class="bet active" data-bet="10">10</button>
+            <button class="bet" data-bet="50">50</button>
+            <button class="bet" data-bet="100">100</button>
+            <button class="bet" data-bet="250">250</button>
+        </div>
+
+        <button class="spin" id="spin">GIRAR 🎰</button>
+
+        <div class="controls">
+            <button class="small-btn" id="sound">🔊 SONIDO ON</button>
+            <button class="small-btn" id="reset">↻ REINICIAR</button>
+        </div>
+
+        <button class="reload" id="reload">
+            🎁 RECARGAR +500 FICHAS GRATIS
+        </button>
+    </section>
+
+    <details class="payments">
+        <summary>🏆 TABLA DE PREMIOS</summary>
+        <div class="payment-list">
+            <div>💎 💎 💎 — <strong>x20</strong></div>
+            <div>7️⃣ 7️⃣ 7️⃣ — <strong>x15</strong></div>
+            <div>⭐ ⭐ ⭐ — <strong>x10</strong></div>
+            <div>🔔 🔔 🔔 — <strong>x8</strong></div>
+            <div>🍒 🍒 🍒 — <strong>x5</strong></div>
+            <div>🍋 🍋 🍋 — <strong>x4</strong></div>
+            <div>🍇 🍇 🍇 — <strong>x3</strong></div>
+            <div>Dos símbolos iguales — <strong>x1</strong></div>
+            <div style="color:#a99bbd;font-size:11px">
+                Los multiplicadores se aplican a la apuesta.
+                Los premios no tienen valor monetario.
+            </div>
+        </div>
+    </details>
+
+    <div class="footer">
+        Juego de entretenimiento — fichas virtuales sin valor real
+    </div>
+
+</main>
+
+<script>
+"use strict";
+
+// CONFIGURACIÓN
+const SYMBOLS = [
+    "🍒",
+    "🍋",
+    "🍇",
+    "🔔",
+    "⭐",
+    "💎",
+    "7️⃣"
+];
+
+const MULTIPLIERS = {
+    "💎": 20,
+    "7️⃣": 15,
+    "⭐": 10,
+    "🔔": 8,
+    "🍒": 5,
+    "🍋": 4,
+    "🍇": 3
+};
+
+const STORAGE_KEY = "neon_slots_balance_v1";
+const MIN_BET = 10;
+const RECHARGE_AMOUNT = 500;
+
+let balance = loadBalance();
+let bet = 10;
+let spinning = false;
+let soundEnabled = true;
+let audioContext = null;
+
+const balanceElement = document.getElementById("balance");
+const messageElement = document.getElementById("message");
+const spinButton = document.getElementById("spin");
+const reloadButton = document.getElementById("reload");
+const soundButton = document.getElementById("sound");
+
+function loadBalance() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved === null) return 1000;
+
+        const value = Number(saved);
+
+        if (!Number.isSafeInteger(value) || value < 0) {
+            return 1000;
+        }
+
+        return value;
+    } catch (error) {
+        return 1000;
+    }
+}
+
+function saveBalance() {
+    try {
+        localStorage.setItem(STORAGE_KEY, String(balance));
+    } catch (error) {
+        console.warn("No se pudo guardar el saldo.");
+    }
+}
+
+function updateUI() {
+    balanceElement.textContent =
+        balance.toLocaleString("es-ES");
+
+    reloadButton.style.display =
+        balance < MIN_BET && !spinning ? "block" : "none";
+
+    spinButton.disabled =
+        spinning || balance < bet;
+
+    document.querySelectorAll(".bet").forEach(button => {
+        button.classList.toggle(
+            "active",
+            Number(button.dataset.bet) === bet
+        );
+    });
+}
+
+// AUDIO
+function getAudio() {
+    if (!soundEnabled) return null;
+
+    try {
+        const AudioClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioClass) return null;
+
+        if (!audioContext) {
+            audioContext = new AudioClass();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        return audioContext;
+    } catch (error) {
+        return null;
+    }
+}
+
+function playTone(frequency, duration, type = "sine") {
+    const ctx = getAudio();
+
+    if (!ctx) return;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        ctx.currentTime
+    );
+
+    gain.gain.setValueAtTime(
+        0.08,
+        ctx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        ctx.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + duration);
+}
+
+function playWin() {
+    [523,659,784,1046].forEach((frequency,index) => {
+        setTimeout(() => {
+            playTone(frequency,0.35,"sine");
+        }, index * 140);
+    });
+}
+
+function playSpin() {
+    playTone(180,0.12,"square");
+}
+
+// SELECCIÓN DE APUESTA
+document.querySelectorAll(".bet").forEach(button => {
+    button.addEventListener("click", () => {
+        if (spinning) return;
+
+        bet = Number(button.dataset.bet);
+
+        messageElement.classList.remove("win");
+
+        if (balance < bet) {
+            messageElement.textContent =
+                "No tienes suficientes fichas para esta apuesta.";
+        } else {
+            messageElement.textContent =
+                "Apuesta seleccionada: " + bet + " fichas";
+        }
+
+        updateUI();
+    });
+});
+
+// RESULTADO ALEATORIO
+function randomSymbol() {
+    return SYMBOLS[
+        Math.floor(Math.random() * SYMBOLS.length)
+    ];
+}
+
+function calculatePrize(results) {
+    if (results[0] === results[1] &&
+        results[1] === results[2]) {
+
+        return bet * MULTIPLIERS[results[0]];
+    }
+
+    // Dos símbolos iguales en cualquier posición.
+    const counts = {};
+
+    results.forEach(symbol => {
+        counts[symbol] = (counts[symbol] || 0) + 1;
+    });
+
+    const pair = Object.keys(counts).find(
+        symbol => counts[symbol] >= 2
+    );
+
+    if (pair) return bet;
+
+    return 0;
+}
+
+// GIRO
+async function spin() {
+    if (spinning || balance < bet) return;
+
+    spinning = true;
+
+    // Cobrar la apuesta antes del giro.
+    balance -= bet;
+
+    saveBalance();
+    updateUI();
+
+    messageElement.classList.remove("win");
+    messageElement.textContent = "¡Rodillos girando!";
+
+    const reels = [
+        document.getElementById("reel0"),
+        document.getElementById("reel1"),
+        document.getElementById("reel2")
+    ];
+
+    reels.forEach(reel => {
+        reel.classList.add("spinning");
+    });
+
+    const finalResults = [
+        randomSymbol(),
+        randomSymbol(),
+        randomSymbol()
+    ];
+
+    const durations = [1100,1700,2300];
+
+    // Animación independiente de cada rodillo.
+    await Promise.all(reels.map((reel,index) => {
+        return new Promise(resolve => {
+            let elapsed = 0;
+
+            const interval = setInterval(() => {
+                reel.textContent = randomSymbol();
+                playSpin();
+
+                elapsed += 85;
+
+                if (elapsed >= durations[index]) {
+                    clearInterval(interval);
+
+                    reel.textContent = finalResults[index];
+                    reel.classList.remove("spinning");
+
+                    playTone(330 + index * 100,0.15);
+
+                    resolve();
+                }
+            },85);
+        });
+    }));
+
+    // Calcular premio.
+    const prize = calculatePrize(finalResults);
+
+    if (prize > 0) {
+        balance += prize;
+
+        saveBalance();
+
+        messageElement.classList.add("win");
+
+        if (finalResults[0] === finalResults[1] &&
+            finalResults[1] === finalResults[2]) {
+
+            messageElement.textContent =
+                "🎉 ¡JACKPOT! GANASTE " +
+                prize.toLocaleString("es-ES") +
+                " FICHAS 🎉";
+        } else {
+            messageElement.textContent =
+                "✨ ¡DOS IGUALES! Recuperas " +
+                prize.toLocaleString("es-ES") +
+                " fichas";
+        }
+
+        playWin();
+
+    } else {
+        messageElement.classList.remove("win");
+        messageElement.textContent =
+            "No hubo premio. ¡Inténtalo otra vez!";
+    }
+
+    spinning = false;
+
+    updateUI();
+}
+
+// BOTÓN GIRAR
+spinButton.addEventListener("click", spin);
+
+// RECARGA GRATUITA
+reloadButton.addEventListener("click", () => {
+    if (spinning || balance >= MIN_BET) return;
+
+    balance += RECHARGE_AMOUNT;
+
+    saveBalance();
+
+    messageElement.classList.remove("win");
+    messageElement.textContent =
+        "🎁 ¡Has recibido 500 fichas gratis!";
+
+    playTone(660,0.3);
+
+    updateUI();
+});
+
+// SONIDO
+soundButton.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+
+    soundButton.textContent = soundEnabled
+        ? "🔊 SONIDO ON"
+        : "🔇 SONIDO OFF";
+
+    if (soundEnabled) playTone(600,0.15);
+});
+
+// REINICIAR SALDO
+document.getElementById("reset").addEventListener("click", () => {
+    if (spinning) return;
+
+    const confirmed = confirm(
+        "¿Quieres reiniciar tu saldo a 1.000 fichas virtuales?"
+    );
+
+    if (!confirmed) return;
+
+    balance = 1000;
+    bet = 10;
+
+    saveBalance();
+
+    messageElement.classList.remove("win");
+    messageElement.textContent =
+        "Saldo reiniciado. ¡Buena suerte!";
+
+    updateUI();
+});
+
+// INICIALIZACIÓN
+updateUI();
+
+</script>
+
+</body>
+</html>
